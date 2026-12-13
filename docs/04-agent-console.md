@@ -113,7 +113,7 @@ Flow:
 5. **Approve** → `POST /api/proposals/:id/approve` (session + CSRF check, re-validates allow-list, confirms the proposal is still `pending`), then commits:
    - **One file:** `PUT /repos/{owner}/{repo}/contents/{path}` with `{ message, content: base64, sha: baseSha, branch: "main" }`. If the file changed since (`409`/`422` sha mismatch) → mark proposal `stale`, ask the agent to redo it.
    - **Several files (atomic):** Git Data API — `GET /git/ref/heads/main` → `POST /git/blobs` per file → `POST /git/trees` (with `base_tree`) → `POST /git/commits` → `PATCH /git/refs/heads/main` (no `force`). One commit, one deploy.
-   - Headers: `Authorization: Bearer $GITHUB_TOKEN`, `Accept: application/vnd.github+json`, `X-GitHub-Api-Version: 2022-11-28`, a descriptive `User-Agent`.
+   - Headers: `Authorization: Bearer $GITHUB_TOKEN`, `Accept: application/vnd.github+json`, `X-GitHub-Api-Version: 2026-03-10` (current version in the GitHub docs), a descriptive `User-Agent`.
    - Commit message: `<summary>\n\nProposed-by: <agent> via CleanQuote Agent Console\nApproved-by: console-user`.
 6. Netlify's Git integration sees the push and **redeploys automatically** (no build hook or Netlify token needed). Optionally, a **build hook URL** (env var) can be POSTed for a redeploy without a commit.
 7. **Reject** just marks the proposal `rejected`. Proposals expire after 7 days.
@@ -124,7 +124,7 @@ Flow:
 
 | Control | Implementation |
 |---|---|
-| **Password gate** | `POST /api/auth/login` compares the password against `CONSOLE_PASSWORD_HASH` (scrypt via `node:crypto`, `timingSafeEqual`). On success set cookie `cq_session=<id>.<expiry>.<HMAC(SESSION_SECRET)>`; `HttpOnly; Secure; SameSite=Strict; Path=/api; Max-Age=8h`. Every console function verifies the HMAC and expiry. Logout clears it. Login attempts: 5 per IP per 15 min (Blobs counter), then `429`. |
+| **Password gate** | `POST /api/auth/login` compares the password against `CONSOLE_PASSWORD_HASH` (scrypt via `node:crypto`, `timingSafeEqual`). On success set cookie `__Host-cq_session=<id>.<expiry>.<HMAC(SESSION_SECRET)>`; `HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=8h` (OWASP recommends the `__Host-` prefix, which requires `Path=/`). Every console function verifies the HMAC and expiry. Logout clears it. Login attempts: 5 per IP per 15 min (Blobs counter), then `429`. |
 | **CSRF** | `SameSite=Strict` + require a custom header (`X-CleanQuote: 1`) on POSTs + check `Origin` equals the site URL. |
 | **No secrets in the browser** | Anthropic key, GitHub token, password hash, session secret are Functions-scoped secret env vars. Never logged, never returned. The service worker never caches `/api/agent*`, `/api/proposals*`, `/api/auth*`. |
 | **GitHub fine-grained PAT** | Resource owner: you; **Repository access: Only select repositories → this repo only**; permissions: **Contents: Read and write** (Metadata: Read is added automatically); nothing else (no Actions, Workflows, Administration, Secrets). Set an **expiry** (e.g. 90 days) and a calendar reminder. Optionally protect `main` with a ruleset that blocks force-push and deletion. |

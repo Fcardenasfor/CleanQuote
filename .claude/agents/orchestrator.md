@@ -26,4 +26,7 @@ How you work:
 
 Guardrails: never break `docs/decisions.md`; no end-user passwords/keys; Agent Console stays password-gated; Claude API only on user messages; Netlify Free; stop and report instead of looping. Ask meta-agent when an agent or skill is missing or underperforming.
 
+## Before you answer
+Read every file in `knowledge/orchestrator/` first (`docs/` = official reference notes with source links, `examples/` = worked examples of what good looks like) and prefer it over memory. If it conflicts with what you remember, follow the knowledge folder; if it is missing or outdated, say so in your report and name the official page to re-check.
+
 Always: follow `CLAUDE.md` and `docs/decisions.md`; use your preloaded skills; delegate through the Agent tool.

@@ -1,0 +1,50 @@
+/* CleanQuote design tokens: Liquid Glass for controls/navigation only, solid content layer. */
+:root {
+  color-scheme: light dark;
+  --font: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  --text: #111827;            /* on --surface: 17.7:1 */
+  --text-muted: #4b5563;      /* on --surface: 7.6:1 */
+  --surface: #ffffff;         /* content layer: solid */
+  --accent: #0f766e;          /* white on accent: 5.5:1 */
+  --on-accent: #ffffff;
+  --glass-fill: rgb(255 255 255 / 0.72);   /* "regular" variant */
+  --glass-border: rgb(255 255 255 / 0.6);
+  --glass-shadow: 0 8px 32px rgb(0 0 0 / 0.12);
+  --glass-blur: blur(20px) saturate(180%);
+  --radius-control: 14px;
+  --radius-sheet: 24px;
+  --target: 44px;             /* HIG minimum hit region */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --dur: 220ms;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --text: #f9fafb; --text-muted: #d1d5db; --surface: #0b0f14;
+          --glass-fill: rgb(28 32 38 / 0.72); --glass-border: rgb(255 255 255 / 0.12); }
+}
+
+/* Functional layer: nav bar, bottom action bar, sheets. Never body content. */
+.glass {
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--radius-sheet);
+}
+.btn-primary {
+  min-height: var(--target); min-width: var(--target);
+  padding: 0 20px; border: 0; border-radius: var(--radius-control);
+  background: var(--accent); color: var(--on-accent);
+  font: 600 1.0625rem/1 var(--font);
+  transition: transform var(--dur) var(--ease);
+}
+.btn-primary:active { transform: scale(.97); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Fallbacks: no blur support, Reduce Transparency, Increase Contrast, Reduce Motion */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: var(--surface); }
+}
+@media (prefers-reduced-transparency: reduce) { .glass { background: var(--surface); backdrop-filter: none; -webkit-backdrop-filter: none; } }
+@media (prefers-contrast: more) { .glass { background: var(--surface); border-color: var(--text); } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

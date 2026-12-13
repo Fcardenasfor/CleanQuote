@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Example: accessible address step (Wren). No inline JS; behaviour lives in public/js/app.js. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Where should we clean? · CleanQuote</title>
+  <style>
+    body { font: 1rem/1.5 -apple-system, system-ui, sans-serif; margin: 0 16px; }
+    input, button { font: inherit; min-height: 44px; }
+    input { width: 100%; box-sizing: border-box; }
+    .hint { color: #4b5563; }
+    [aria-invalid="true"] { border: 2px solid #b91c1c; }
+    .error { color: #b91c1c; }
+  </style>
+</head>
+<body>
+  <main>
+    <p>Step 1 of 5</p>
+    <h2 id="step-title" tabindex="-1">Where should we clean?</h2>
+    <form id="address-form" novalidate aria-labelledby="step-title">
+      <label for="address">Street address</label>
+      <p id="address-hint" class="hint">Include the house number, street and town.</p>
+      <input id="address" name="address" type="text" autocomplete="street-address" inputmode="text"
+             required minlength="5" maxlength="200" aria-describedby="address-hint address-error" aria-invalid="true">
+      <p id="address-error" class="error">We couldn't find that address. Check the spelling or enter it manually.</p>
+      <button type="submit">Find address</button>
+      <button type="button" id="manual">Enter address manually</button>
+    </form>
+    <p id="results-status" role="status" aria-live="polite">3 addresses found</p>
+    <fieldset>
+      <legend>Choose your address</legend>
+      <label><input type="radio" name="candidate" value="0"> 12 Elm Street, Springfield</label>
+      <label><input type="radio" name="candidate" value="1"> 12 Elm Street East, Springfield</label>
+      <label><input type="radio" name="candidate" value="2"> 12 Elm Road, Springfield</label>
+    </fieldset>
+    <p><small>Address search © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></small></p>
+  </main>
+</body>
+</html>

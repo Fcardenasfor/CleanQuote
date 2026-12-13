@@ -1,0 +1,20 @@
+{
+  "version": "2026-12-13",
+  "currency": "USD",
+  "rooms": { "bedroom": 25, "bathroom": 35, "kitchen": 45, "living": 25, "office": 30, "other": 20 },
+  "perSqFt": 0.12,
+  "typeMultiplier": { "standard": 1.0, "deep": 1.6, "moveInOut": 2.0, "postConstruction": 2.5 },
+  "conditionMultiplier": { "light": 0.9, "normal": 1.0, "heavy": 1.3 },
+  "addOns": {
+    "oven": { "label": "Inside oven", "price": 30 },
+    "fridge": { "label": "Inside fridge", "price": 25 },
+    "windows": { "label": "Interior windows", "price": 6, "perUnit": true },
+    "pets": { "label": "Pet hair treatment", "price": 20 }
+  },
+  "frequencyDiscount": { "once": 0, "monthly": 0.05, "biweekly": 0.10, "weekly": 0.15 },
+  "travel": { "freeRadiusKm": 15, "perKm": 0.8, "maxRadiusKm": 60 },
+  "minimumCharge": 120,
+  "hourlyRate": 45,
+  "rangePct": 0.12,
+  "validityDays": 14
+}

@@ -28,6 +28,8 @@ An installable PWA on Netlify that turns an address, rooms/spaces, a cleaning ty
 | `netlify-engineer` | Netlify config, env, deploys, Free-plan limits |
 | `pricing-domain-expert` | Pricing model, `rates.json`, `estimate()` |
 
+Each agent has its own knowledge in `knowledge/<agent>/` (`docs/` = official reference notes with sources, `examples/` = worked examples) and must read it before answering; see `knowledge/README.md`.
+
 Skills live in `.claude/skills/<name>/SKILL.md`. Each agent preloads its skills through the `skills:` front-matter field. Who shares what: `docs/expert-roster.md`.
 
 ## How the team works
