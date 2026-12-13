@@ -12,21 +12,21 @@ An installable PWA on Netlify that turns an address, rooms/spaces, a cleaning ty
 - Console **Approve commits straight to `main`** using a fine-grained PAT scoped to this repo. Nothing is committed without a human Approve.
 - Use as few credits as possible: read only what you need, no re-reads, no loops, short reports.
 
-## The team (`.claude/agents/`)
+## The team (`.claude/agents/`): names, models and personalities in `docs/agent-brains.md`
 | Agent | Role |
 |---|---|
-| `orchestrator` | Runs the team, plans, dispatches, routes handoffs, reports |
-| `meta-agent` | Builds and improves agents and skills |
-| `software-architect` | Architecture, interfaces, ADRs |
-| `nominatim-integration-expert` | Address search, validation, caching, service areas |
-| `mobile-pwa-expert` | Manifest, service worker, install, offline |
-| `security-expert` | Auth, secrets, allow-list, CSP, rate limits, reviews |
-| `agent-console-engineer` | Console: Claude chat, proposals, Approve → GitHub → deploy |
+| `orchestrator` (Conrad) | Runs the team, plans, dispatches, routes handoffs, reports |
+| `meta-agent` (Mira) | Builds and improves agents and skills |
+| `software-architect` (Vera) | Architecture, interfaces, ADRs |
+| `nominatim-integration-expert` (Atlas) | Address search, validation, caching, service areas |
+| `mobile-pwa-expert` (Pip) | Manifest, service worker, install, offline |
+| `security-expert` (Rook) | Auth, secrets, allow-list, CSP, rate limits, reviews |
+| `agent-console-engineer` (Kit) | Console: Claude chat, proposals, Approve → GitHub → deploy |
 | `ui-designer-apple-liquid-glass` (Sable) | Liquid Glass visual design |
 | `ux-designer-apple-hig` (Wren) | HIG flows, microcopy, accessibility |
-| `qa-engineer` | Tests, accessibility, CI, sign-off |
-| `netlify-engineer` | Netlify config, env, deploys, Free-plan limits |
-| `pricing-domain-expert` | Pricing model, `rates.json`, `estimate()` |
+| `qa-engineer` (Tess) | Tests, accessibility, CI, sign-off |
+| `netlify-engineer` (Juno) | Netlify config, env, deploys, Free-plan limits |
+| `pricing-domain-expert` (Penny) | Pricing model, `rates.json`, `estimate()` |
 
 Each agent has its own knowledge in `knowledge/<agent>/` (`docs/` = official reference notes with sources, `examples/` = worked examples) and must read it before answering; see `knowledge/README.md`.
 

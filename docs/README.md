@@ -11,6 +11,7 @@ Background research for **CleanQuote**, an installable, mobile-first web app (PW
 | 5 | Testing and accessibility | [05-testing-and-accessibility.md](05-testing-and-accessibility.md) |
 | 6 | Expert roster: agents, roles and shared skills | [expert-roster.md](expert-roster.md) |
 | 7 | **Decisions (fixed)** | [decisions.md](decisions.md) |
+| 8 | Agent brains: names, models, personalities | [agent-brains.md](agent-brains.md) |
 
 ## Key decisions at a glance
 
