@@ -9,6 +9,7 @@ Background research for **CleanQuote**, an installable, mobile-first web app (PW
 | 3 | Architecture: static Netlify site + Netlify Functions, Blobs, env vars, limits | [03-architecture-netlify.md](03-architecture-netlify.md) |
 | 4 | Agent Console: agents list, chat via Claude API, approve-to-commit via GitHub, security, long jobs | [04-agent-console.md](04-agent-console.md) |
 | 5 | Testing and accessibility | [05-testing-and-accessibility.md](05-testing-and-accessibility.md) |
+| 6 | Expert roster: agents, roles and shared skills | [expert-roster.md](expert-roster.md) |
 
 ## Key decisions at a glance
 
