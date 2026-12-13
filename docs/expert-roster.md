@@ -60,3 +60,9 @@ Agent short names: ORC orchestrator · META meta-agent · ARCH software-architec
 2. **ARCH** fixes the interfaces. **PRICE**, **NOM**, **PWA**, **ACE** and **NET** build their parts, with **WREN** and then **SABLE** designing the screens.
 3. **SEC** reviews anything that touches auth, secrets, GitHub or the Claude API. **QA** tests everything and signs off.
 4. **NET** deploys: Deploy Preview first, then production. In the Agent Console, every change an agent proposes needs a human to click **Approve**.
+
+## Implementation
+
+- Agents: `.claude/agents/<agent>.md`. Skills: `.claude/skills/<skill>/SKILL.md`, wired to agents through the `skills:` field. Every agent also preloads `credit-efficiency` and `task-planning-handoffs`.
+- Skill files for the table above, in order: `task-planning-handoffs`, `credit-efficiency`, `agent-authoring`, `claude-messages-api`, `system-design-adr`, `vanilla-web-frontend`, `netlify-functions-ts`, `netlify-platform`, `external-http-apis`, `nominatim-geocoding`, `geo-service-areas`, `github-commits-api`, `pwa-service-worker`, `ios-android-web-apps`, `web-security`, `rate-limiting-cost-guards`, `apple-hig-patterns`, `liquid-glass-visual-design`, `accessibility-wcag22`, `ux-microcopy`, `cleaning-pricing-model`, `pure-domain-logic`, `web-testing`, `github-actions-ci`, `cleanquote-code-review`, `free-tier-cost-awareness`.
+- Decisions: `docs/decisions.md`.

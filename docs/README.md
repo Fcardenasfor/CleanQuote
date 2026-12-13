@@ -10,6 +10,7 @@ Background research for **CleanQuote**, an installable, mobile-first web app (PW
 | 4 | Agent Console: agents list, chat via Claude API, approve-to-commit via GitHub, security, long jobs | [04-agent-console.md](04-agent-console.md) |
 | 5 | Testing and accessibility | [05-testing-and-accessibility.md](05-testing-and-accessibility.md) |
 | 6 | Expert roster: agents, roles and shared skills | [expert-roster.md](expert-roster.md) |
+| 7 | **Decisions (fixed)** | [decisions.md](decisions.md) |
 
 ## Key decisions at a glance
 

@@ -118,7 +118,7 @@ Flow:
 6. Netlify's Git integration sees the push and **redeploys automatically** (no build hook or Netlify token needed). Optionally, a **build hook URL** (env var) can be POSTed for a redeploy without a commit.
 7. **Reject** just marks the proposal `rejected`. Proposals expire after 7 days.
 
-Safer variant to offer in settings: commit to `agent/<id>` branch → Netlify **Deploy Preview** → user checks preview → merge. Same token permissions.
+**Decision D5:** Approve commits straight to `main`; no intermediate branch or Deploy Preview step.
 
 ## 4.4 Security
 
