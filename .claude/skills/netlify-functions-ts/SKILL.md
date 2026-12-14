@@ -6,7 +6,7 @@ user-invocable: false
 
 # netlify-functions-ts
 
-Shared by: netlify-engineer, agent-console-engineer, nominatim-integration-expert, software-architect
+Shared by: netlify-engineer, agent-console-engineer, nominatim-integration-expert, software-architect, supabase-auth-engineer
 
 ```ts
 import type { Config, Context } from "@netlify/functions";

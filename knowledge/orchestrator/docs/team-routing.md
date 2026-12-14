@@ -5,6 +5,7 @@ Source: this repo — `docs/expert-roster.md`, `docs/decisions.md`, `CLAUDE.md`
 |---|---|---|
 | New feature design, endpoint/data shapes | software-architect | — |
 | Pricing rules, rates.json, estimate() | pricing-domain-expert | qa-engineer |
+| Sign up/log in/Google, profiles + RLS, token/role guard | supabase-auth-engineer | security-expert (always), qa-engineer |
 | Address search, geocode/reverse functions, service area | nominatim-integration-expert | security-expert (rate limits), qa-engineer |
 | Manifest, service worker, install/offline | mobile-pwa-expert | qa-engineer |
 | Flows, copy, states | ux-designer-apple-hig (Wren) | then ui-designer (Sable) |

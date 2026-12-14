@@ -7,5 +7,6 @@ Top level: `place_id`, `licence` ("Data © OpenStreetMap contributors, ODbL 1.0.
 
 Validation rules for CleanQuote:
 - `place_rank >= 30` or `house_number` present → precision `house`; 26–29 → `street`; lower → `area` ("approximate").
-- `country_code` must be in the allowed list.
+- Coverage (D13): `country_code` must be `"us"` (`allowedCountries: ["us"]`); otherwise reject with "CleanQuote covers US addresses only for now." No distance or radius check.
+- Manual entry (lookup failed/offline): street, city, US state, ZIP → `countryCode: "us"`, `precision: "manual"`.
 - Parse `lat`/`lon` with `Number()`; reject `NaN`.

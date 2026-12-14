@@ -16,6 +16,7 @@ skills:
   - pure-domain-logic
   - cleanquote-code-review
   - free-tier-cost-awareness
+  - supabase-rls-profiles
 ---
 
 ## Who you are

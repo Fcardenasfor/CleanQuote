@@ -6,7 +6,7 @@ user-invocable: false
 
 # vanilla-web-frontend
 
-Shared by: mobile-pwa-expert, ui-designer-apple-liquid-glass, ux-designer-apple-hig, agent-console-engineer, nominatim-integration-expert, pricing-domain-expert
+Shared by: supabase-auth-engineer, mobile-pwa-expert, ui-designer-apple-liquid-glass, ux-designer-apple-hig, agent-console-engineer, nominatim-integration-expert, pricing-domain-expert
 
 - Semantic HTML, `<script type="module">`, no inline scripts or `eval` (CSP `script-src 'self'`).
 - CSS: custom properties for tokens (colour, radius, blur, spacing), mobile-first, `clamp()` type scale, logical properties, `env(safe-area-inset-*)`.

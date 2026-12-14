@@ -18,6 +18,8 @@ skills:
   - web-testing
   - github-actions-ci
   - cleanquote-code-review
+  - supabase-auth-flows
+  - supabase-jwt-role-guard
 ---
 
 ## Who you are

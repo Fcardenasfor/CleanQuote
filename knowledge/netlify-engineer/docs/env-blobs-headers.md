@@ -3,7 +3,7 @@ Sources: https://docs.netlify.com/build/configure-builds/environment-variables/ 
 
 **Environment variables**
 - Set them in the Netlify UI (Project configuration → Environment variables), the CLI (`netlify env:set NAME value`) or the API. Each variable has **scopes** (Builds, Functions, Runtime, Post-processing) and per-context values (production, deploy previews, branch deploys, local).
-- Mark secrets as **"Contains secret values"**: they are masked and restricted to the scopes that need them. Give `ANTHROPIC_API_KEY`, `GITHUB_TOKEN`, `CONSOLE_PASSWORD_HASH` and `SESSION_SECRET` the **Functions scope only**.
+- Mark secrets as **"Contains secret values"**: they are masked and restricted to the scopes that need them. Give `ANTHROPIC_API_KEY`, `GITHUB_TOKEN` the **Functions scope only**. `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` are public, not secret (D14); the Supabase secret key is never stored anywhere.
 - In functions read with `Netlify.env.get("NAME")` (also `process.env.NAME`). Variables in `netlify.toml` are visible in the repo; never put secrets there.
 - `netlify dev` injects site env vars locally after `netlify link`.
 

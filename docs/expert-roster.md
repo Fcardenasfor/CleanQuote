@@ -1,8 +1,8 @@
 # CleanQuote — Expert Roster
 
-**Fixed decisions:** a PWA on Netlify. The front end is static; Netlify Functions are the only server code, and they make the Claude and GitHub calls. No other servers. Free tiers wherever possible. Agents work to spend as few credits as possible. **Customers asking for an estimate never need a password or API key.** **The Agent Console stays behind a password.**
+**Fixed decisions:** a PWA on Netlify. The front end is static; Netlify Functions are the only server code, and they make the Claude and GitHub calls. No other servers. Free tiers wherever possible. Agents work to spend as few credits as possible. **Customers asking for an estimate never need a password or API key.** **The Agent Console requires a Supabase login with the `super_admin` role (D12).**
 
-## Agents (12)
+## Agents (13)
 
 | # | Agent (file name) | Persona | One-line job |
 |---|---|---|---|
@@ -17,13 +17,14 @@
 | 9 | `ux-designer-apple-hig` | **Wren** | Interaction design following Apple's Human Interface Guidelines: the estimate wizard flow, wording, error and empty states, and accessible patterns that suit one-handed phone use. |
 | 10 | `qa-engineer` | — | Owns quality: test plan, unit, function and Playwright tests, axe accessibility checks, real-device checks, and release sign-off. |
 | 11 | `netlify-engineer` | — | Owns the platform: `netlify.toml`, Functions setup and limits, Blobs, environment variables, deploys and Deploy Previews, headers, and keeping usage inside the free plan. |
+| 13 | `supabase-auth-engineer` *(added)* | **Sol** | Builds Supabase Auth: email+password sign up/log in/log out/forgot password, Continue with Google, the `profiles` table with role + RLS, and the per-request token + `super_admin` guard used by every console Function. |
 | 12 | `pricing-domain-expert` *(added)* | — | Designs the cleaning pricing model and `rates.json`: room and size rates, cleaning-type multipliers, add-ons, travel fees, minimum charges, price ranges and quote wording. It is the app's core logic and needs cleaning-industry knowledge. |
 
 **Not added, and why:** a backend or database engineer (there are no servers; Blobs covers storage), DevOps or SRE (the Netlify engineer covers it), a separate accessibility specialist (shared by Wren, Sable and QA), a technical writer (each agent documents its own work), and a mobile-native developer (no Capacitor; see `02-pwa-installability.md`).
 
 ## Skills, and which agents share them
 
-Agent short names: ORC orchestrator · META meta-agent · ARCH software-architect · NOM nominatim-integration-expert · PWA mobile-pwa-expert · SEC security-expert · ACE agent-console-engineer · SABLE ui-designer-apple-liquid-glass · WREN ux-designer-apple-hig · QA qa-engineer · NET netlify-engineer · PRICE pricing-domain-expert
+Agent short names: ORC orchestrator · META meta-agent · ARCH software-architect · NOM nominatim-integration-expert · PWA mobile-pwa-expert · SEC security-expert · ACE agent-console-engineer · SABLE ui-designer-apple-liquid-glass · WREN ux-designer-apple-hig · QA qa-engineer · NET netlify-engineer · PRICE pricing-domain-expert · SOL supabase-auth-engineer
 
 | Skill | Agents |
 |---|---|
@@ -37,7 +38,7 @@ Agent short names: ORC orchestrator · META meta-agent · ARCH software-architec
 | Netlify platform: `netlify.toml`, environment variables, Blobs, function limits, background functions, deploys | NET, ACE, ARCH, NOM |
 | Calling external HTTP APIs: timeouts, retries, caching, rate limits | NOM, ACE, NET |
 | Nominatim search/reverse and the usage policy | NOM, QA |
-| Geocoding maths and service areas (distance, bounding boxes) | NOM, PRICE |
+| US coverage rules (country_code == "us") | NOM, PRICE |
 | GitHub REST: contents API, Git Data API, fine-grained tokens | ACE, SEC, NET |
 | App manifest, service workers, caching strategies, installability | PWA, NET, QA |
 | iPhone and Android web-app behaviour | PWA, WREN, QA |
@@ -52,7 +53,10 @@ Agent short names: ORC orchestrator · META meta-agent · ARCH software-architec
 | Testing: Vitest, Playwright, axe, Lighthouse, mocking | QA, PWA, ACE, NOM |
 | CI on GitHub Actions free tier | QA, NET |
 | Code review | SEC, ARCH, QA, ORC |
-| Free-tier and cost awareness | NET, ORC, ARCH, ACE |
+| Free-tier and cost awareness | NET, ORC, ARCH, ACE, SOL |
+| Supabase Auth client flows (email/password, Google) | SOL, ACE, WREN, QA |
+| Profiles table, RLS, role lock | SOL, SEC, ARCH |
+| Per-request token + super_admin guard in Functions | SOL, SEC, ACE, NET, QA |
 
 ## How the team works
 
@@ -64,5 +68,5 @@ Agent short names: ORC orchestrator · META meta-agent · ARCH software-architec
 ## Implementation
 
 - Agents: `.claude/agents/<agent>.md`. Skills: `.claude/skills/<skill>/SKILL.md`, wired to agents through the `skills:` field. Every agent also preloads `credit-efficiency` and `task-planning-handoffs`.
-- Skill files for the table above, in order: `task-planning-handoffs`, `credit-efficiency`, `agent-authoring`, `claude-messages-api`, `system-design-adr`, `vanilla-web-frontend`, `netlify-functions-ts`, `netlify-platform`, `external-http-apis`, `nominatim-geocoding`, `geo-service-areas`, `github-commits-api`, `pwa-service-worker`, `ios-android-web-apps`, `web-security`, `rate-limiting-cost-guards`, `apple-hig-patterns`, `liquid-glass-visual-design`, `accessibility-wcag22`, `ux-microcopy`, `cleaning-pricing-model`, `pure-domain-logic`, `web-testing`, `github-actions-ci`, `cleanquote-code-review`, `free-tier-cost-awareness`.
+- Skill files for the table above, in order: `task-planning-handoffs`, `credit-efficiency`, `agent-authoring`, `claude-messages-api`, `system-design-adr`, `vanilla-web-frontend`, `netlify-functions-ts`, `netlify-platform`, `external-http-apis`, `nominatim-geocoding`, `geo-service-areas`, `github-commits-api`, `pwa-service-worker`, `ios-android-web-apps`, `web-security`, `rate-limiting-cost-guards`, `apple-hig-patterns`, `liquid-glass-visual-design`, `accessibility-wcag22`, `ux-microcopy`, `cleaning-pricing-model`, `pure-domain-logic`, `web-testing`, `github-actions-ci`, `cleanquote-code-review`, `free-tier-cost-awareness`, `supabase-auth-flows`, `supabase-rls-profiles`, `supabase-jwt-role-guard`.
 - Decisions: `docs/decisions.md`.

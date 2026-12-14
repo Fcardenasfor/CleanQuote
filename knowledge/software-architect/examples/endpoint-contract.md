@@ -5,11 +5,11 @@ Request: `GET /api/geocode?q=<string 5..200>&cc=<iso2, optional>`
 200:
 ```json
 { "candidates": [
-  { "label": "135, Pilkington Avenue, …, B72 1LH, United Kingdom",
-    "lat": 52.5487921, "lon": -1.8164308,
+  { "label": "1600, Pennsylvania Avenue Northwest, …, 20500, United States",
+    "lat": 38.8976633, "lon": -77.036650,
     "precision": "house",            // house | street | area
-    "distanceKm": 12.4,              // from BASE_LAT/LON
-    "serviceArea": "surcharge"       // inside | surcharge | outside
+    "countryCode": "us",             // address.country_code
+    "covered": true                  // countryCode in rates.coverage.countryCodes (D13: US only)
   } ],
   "attribution": "© OpenStreetMap contributors" }
 ```

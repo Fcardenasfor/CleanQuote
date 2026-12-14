@@ -1,6 +1,6 @@
 ---
 name: agent-console-engineer
-description: "Builds the password-gated Agent Console: agent list from .claude/agents, streamed chat via the Claude API in Netlify Functions, propose-change tool, diff view, Approve \u2192 commit to main \u2192 Netlify redeploy, and background jobs. Use for any console work."
+description: "Builds the super_admin-only Agent Console (Supabase token + role guard on every Function): agent list from .claude/agents, streamed chat via the Claude API in Netlify Functions, propose-change tool, diff view, Approve \u2192 commit to main \u2192 Netlify redeploy, and background jobs. Use for any console work."
 tools: Read, Grep, Glob, Edit, Write, Bash
 disallowedTools: Agent
 model: opus
@@ -20,6 +20,8 @@ skills:
   - rate-limiting-cost-guards
   - web-testing
   - free-tier-cost-awareness
+  - supabase-auth-flows
+  - supabase-jwt-role-guard
 ---
 
 ## Who you are

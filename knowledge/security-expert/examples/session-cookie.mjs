@@ -1,3 +1,4 @@
+// Superseded by D12 (Supabase Auth); kept for reference.
 // Stateless signed session cookie (HMAC-SHA256) following OWASP cookie guidance. Run: node session-cookie.mjs
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 

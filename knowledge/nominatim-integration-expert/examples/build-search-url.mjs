@@ -14,8 +14,9 @@ export function buildSearchUrl(base, query, { countrycodes, viewbox, limit = 5 }
 }
 export const nominatimHeaders = (ua) => ({ "User-Agent": ua, Accept: "application/json" });
 
-const u = buildSearchUrl("https://nominatim.openstreetmap.org", "  135 Pilkington Avenue,  Birmingham ",
-  { countrycodes: "gb", viewbox: [-2.1, 52.6, -1.7, 52.4] });
-console.assert(u.searchParams.get("format") === "jsonv2" && u.searchParams.get("bounded") === "1");
+// CleanQuote covers the whole US (D13): always filter with countrycodes=us; no viewbox/radius.
+const u = buildSearchUrl("https://nominatim.openstreetmap.org", "  1600 Pennsylvania Avenue NW,  Washington DC ",
+  { countrycodes: "us" });
+console.assert(u.searchParams.get("format") === "jsonv2" && u.searchParams.get("countrycodes") === "us");
 console.log(u.toString());
 try { buildSearchUrl("https://x.org", "ab"); } catch (e) { console.log("rejected short query:", e.message); }

@@ -1,12 +1,14 @@
 # CleanQuote
 
-An installable PWA on Netlify that turns an address, rooms/spaces, a cleaning type and add-ons into a transparent cleaning estimate, plus a password-gated **Agent Console** where this agent team can be chatted with and can propose code changes.
+An installable PWA on Netlify that turns an address, rooms/spaces, a cleaning type and add-ons into a transparent cleaning estimate, plus an **Agent Console** (Supabase login, `super_admin` only) where this agent team can be chatted with and can propose code changes.
 
 **Read first:** `docs/decisions.md` (fixed decisions; never break them), then `docs/README.md` for the research docs.
 
 ## Non-negotiables (summary of docs/decisions.md)
 - Static front end + Netlify Functions + Netlify Blobs. No other servers. Netlify **Free plan**.
-- Customers need **no password or API key**. The **Agent Console stays password-gated**.
+- Customers need **no password, account or API key** for estimates of valid US addresses. Coverage is **nationwide US** (`country_code == "us"`, `rates.json → coverage.countryCodes`), with no radius cutoffs (D13).
+- **Agent Console = Supabase Auth + `super_admin` role** (D12). Only `super_admin` opens Agents, chats or Approves. **Every** console Netlify Function verifies the Supabase access token and the role on every request.
+- Supabase: **project URL + publishable key only; never the secret/service_role key** (D14). Roles live in `profiles` with RLS (read own row; role never user-editable).
 - Nominatim for geocoding, within its usage policy: ≤1 req/s, attribution, **no autocomplete**, proxied and cached.
 - Claude API and GitHub calls happen **only in Netlify Functions**. Secrets live only in env vars. Claude is called **only when a user sends a console message**.
 - Console **Approve commits straight to `main`** using a fine-grained PAT scoped to this repo. Nothing is committed without a human Approve.
@@ -27,6 +29,7 @@ An installable PWA on Netlify that turns an address, rooms/spaces, a cleaning ty
 | `qa-engineer` (Tess) | Tests, accessibility, CI, sign-off |
 | `netlify-engineer` (Juno) | Netlify config, env, deploys, Free-plan limits |
 | `pricing-domain-expert` (Penny) | Pricing model, `rates.json`, `estimate()` |
+| `supabase-auth-engineer` (Sol) | Supabase Auth flows, `profiles` + RLS, token/role guard (reviewed by Rook) |
 
 Each agent has its own knowledge in `knowledge/<agent>/` (`docs/` = official reference notes with sources, `examples/` = worked examples) and must read it before answering; see `knowledge/README.md`.
 

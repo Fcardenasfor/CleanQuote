@@ -12,7 +12,7 @@
     "pets": { "label": "Pet hair treatment", "price": 20 }
   },
   "frequencyDiscount": { "once": 0, "monthly": 0.05, "biweekly": 0.10, "weekly": 0.15 },
-  "travel": { "freeRadiusKm": 15, "perKm": 0.8, "maxRadiusKm": 60 },
+  "coverage": { "countryCodes": ["us"] },
   "minimumCharge": 120,
   "hourlyRate": 45,
   "rangePct": 0.12,

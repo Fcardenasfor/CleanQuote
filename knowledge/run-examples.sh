@@ -17,4 +17,6 @@ done
 run node --check mobile-pwa-expert/examples/sw.js
 run node --check mobile-pwa-expert/examples/install-prompt.js
 (cd pricing-domain-expert/examples && run node --test estimate.test.mjs)
+(cd supabase-auth-engineer/examples && { [ -d node_modules ] || npm ci --silent; } \
+  && run node rls-test.mjs && run node verify-token.mjs && run node auth-client.mjs) || fail=1
 exit $fail

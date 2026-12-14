@@ -23,16 +23,16 @@ Plan/pricing: the Free plan is credit-based; check current monthly allowances at
 /
 ├─ public/                      # published as-is (no build framework)
 │  ├─ index.html                # estimator (wizard)
-│  ├─ console/index.html        # Agent Console (password gated)
+│  ├─ console/index.html        # Agent Console (Supabase login, super_admin only, D12)
+│  ├─ account/{login,signup,reset}.html  # Supabase Auth pages (optional for customers)
 │  ├─ css/app.css
-│  ├─ js/{app.js, estimate.js, geocode.js, console.js, sw-register.js}
+│  ├─ js/{app.js, estimate.js, geocode.js, console.js, auth.js, sw-register.js}
 │  ├─ data/rates.json           # pricing config
 │  ├─ data/agents.json          # generated at build from .claude/agents
 │  ├─ manifest.webmanifest, sw.js, icons/
 ├─ netlify/functions/
 │  ├─ geocode.mts               # GET  /api/geocode?q=        Nominatim proxy + cache
 │  ├─ reverse.mts               # GET  /api/reverse?lat=&lon=
-│  ├─ auth-login.mts            # POST /api/auth/login        password → session cookie
 │  ├─ agents.mts                # GET  /api/agents            (or use static agents.json)
 │  ├─ agent-chat.mts            # POST /api/agent/chat        streams Claude reply
 │  ├─ agent-job-background.mts  # long agent jobs (≤15 min)
@@ -86,11 +86,10 @@ The browser only ever calls `'self'` (the functions), so the CSP can stay strict
 | `GITHUB_TOKEN` | fine-grained PAT, this repo only | yes |
 | `GITHUB_REPO` | `owner/name` | no |
 | `GITHUB_BRANCH` | `main` | no |
-| `CONSOLE_PASSWORD_HASH` | scrypt/PBKDF2 hash of the console password | yes |
-| `SESSION_SECRET` | HMAC key for session cookies (32+ random bytes) | yes |
+| `SUPABASE_URL` | `https://<ref>.supabase.co` (also public in the browser) | no |
+| `SUPABASE_PUBLISHABLE_KEY` | `sb_publishable_…` (public by design; RLS protects data). **Never** the secret/service_role key (D14) | no |
 | `GEOCODER_URL` | `https://nominatim.openstreetmap.org` (switchable) | no |
 | `GEOCODER_UA` | `CleanQuote/1.0 (+https://<site>)` | no |
-| `BASE_LAT`, `BASE_LON`, `SERVICE_RADIUS_KM` | service area | no |
 | `AGENT_DAILY_MESSAGE_CAP`, `AGENT_MAX_TOKENS` | cost guards | no |
 
 ## Blobs stores
@@ -116,3 +115,16 @@ Console (cookie) ───► /api/agent/chat ──► Claude API (stream) ─�
 ```
 
 Local development: `npx netlify dev` runs the static site, functions and a local Blobs sandbox together; `netlify env:import` / linked site env for secrets (never commit `.env`).
+
+## Auth with Supabase (D12–D14)
+
+- **Supabase Auth** (Free plan) is the only external service besides Nominatim, Claude and GitHub. It's managed, so we still run no servers of our own.
+- The browser uses `supabase-js` with `SUPABASE_URL` and the **publishable key** for sign up, log in, log out, forgot password and Continue with Google.
+- `public.profiles(id → auth.users, role default 'user')` has RLS that only lets a user select their own row. There are no insert/update/delete grants, and a trigger blocks role changes. The first `super_admin` is set by hand in the SQL editor.
+- Every console Function (`agent-chat`, `agent-job-*`, `proposals`, `approve`) runs `shared/supabase-guard.ts` on **every request**. The guard:
+  - verifies the Bearer access token against JWKS (`/auth/v1/.well-known/jwks.json`) with iss/aud/exp checks;
+  - reads the caller's role through `/rest/v1/profiles` using the publishable key plus the user's token;
+  - returns 401 or 403 unless the role is `super_admin`.
+- Estimator endpoints (`geocode`, `reverse`) stay **open, with no token** (D3).
+- CSP gets `connect-src 'self' https://<ref>.supabase.co`, plus `https://accounts.google.com` only if a Google button script is ever used. We use the redirect flow, so no extra script is needed.
+- Coverage is nationwide US (D13). There is no base location or radius env var.

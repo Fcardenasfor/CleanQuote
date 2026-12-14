@@ -1,3 +1,4 @@
+// Superseded by D12 (Supabase Auth); kept for reference.
 // scrypt password hashing for CONSOLE_PASSWORD_HASH (OWASP: scrypt N=2^17, r=8, p=1). Run: node password-hash.mjs
 import { scryptSync, randomBytes, timingSafeEqual } from "node:crypto";
 

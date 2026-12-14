@@ -14,7 +14,7 @@ Endpoint: `https://nominatim.openstreetmap.org/search?<params>` (`/search.php` i
 | `limit` | default 10, **max 40**; may return fewer |
 | `addressdetails=1` | include address breakdown (`address` object) |
 | `accept-language` | e.g. `en`; otherwise the HTTP header (curl sends none → local language) |
-| `countrycodes` | comma list of ISO 3166-1 alpha-2; a **hard filter** (prefer over structured `country`) |
+| `countrycodes` | comma list of ISO 3166-1 alpha-2; a **hard filter** (prefer over structured `country`). CleanQuote always sends `countrycodes=us` (D13) |
 | `layer` | `address`, `poi`, `railway`, `natural`, `manmade`; `address` = house numbers, streets, places, admin areas |
 | `featureType` | `country`, `state`, `city`, `settlement` (implies `layer=address`) |
 | `viewbox=<x1>,<y1>,<x2>,<y2>` | x = lon, y = lat; a **boost** only… |

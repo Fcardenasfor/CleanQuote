@@ -1,6 +1,9 @@
 // Trim and validate Nominatim jsonv2 results. Run: node parse-and-validate.mjs
-// Sample is the "Unter den Linden 1 Berlin" result from the official Search docs.
-const SAMPLE = [{
+// Berlin samples are from the official Search docs; the US sample is illustrative. Coverage = US only (D13).
+const SAMPLE = [{ address: { house_number: "1600", road: "Pennsylvania Avenue Northwest", city: "Washington",
+    state: "District of Columbia", postcode: "20500", country: "United States", country_code: "us" },
+  display_name: "1600, Pennsylvania Avenue Northwest, Washington, District of Columbia, 20500, United States",
+  lat: "38.8976633", lon: "-77.036650", place_rank: 30 }, {
   address: { "ISO3166-2-lvl4": "DE-BE", borough: "Mitte", city: "Berlin", country: "Deutschland",
     country_code: "de", house_number: "1", neighbourhood: "Friedrichswerder", postcode: "10117",
     road: "Unter den Linden", suburb: "Mitte" },
@@ -17,11 +20,11 @@ export function toCandidates(results, { allowedCountries }) {
     if (allowedCountries && !allowedCountries.includes(a.country_code)) return [];
     const rank = Number(r.place_rank ?? (a.house_number ? 30 : 0));
     const precision = a.house_number || rank >= 30 ? "house" : rank >= 26 ? "street" : "area";
-    return [{ label: r.display_name, lat, lon, precision,
+    return [{ label: r.display_name, lat, lon, precision, countryCode: a.country_code,
       locality: a.city ?? a.town ?? a.village ?? a.hamlet ?? a.suburb ?? null, postcode: a.postcode ?? null }];
   });
 }
-const c = toCandidates(SAMPLE, { allowedCountries: ["de"] });
-console.assert(c.length === 2 && c[0].precision === "house" && c[1].precision === "street");
-console.assert(toCandidates(SAMPLE, { allowedCountries: ["us"] }).length === 0);
+const c = toCandidates(SAMPLE, { allowedCountries: ["us"] });
+console.assert(c.length === 1 && c[0].precision === "house" && c[0].countryCode === "us"); // Berlin rows rejected
+console.assert(toCandidates(SAMPLE, {}).length === 3);
 console.log(c);

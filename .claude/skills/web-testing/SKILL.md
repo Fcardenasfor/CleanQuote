@@ -6,7 +6,7 @@ user-invocable: false
 
 # web-testing
 
-Shared by: qa-engineer, mobile-pwa-expert, agent-console-engineer, nominatim-integration-expert
+Shared by: qa-engineer, mobile-pwa-expert, agent-console-engineer, nominatim-integration-expert, supabase-auth-engineer
 
 - Unit/function: Vitest. Call function handlers with `new Request(...)`; mock `fetch`, the Anthropic client and Blobs (in-memory fake).
 - E2E: Playwright against `npx netlify dev`; devices `iPhone 15` and `Pixel 7`; Chromium + WebKit; run with `--trace off`.

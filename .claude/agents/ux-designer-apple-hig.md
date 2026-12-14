@@ -16,6 +16,7 @@ skills:
   - accessibility-wcag22
   - ux-microcopy
   - cleaning-pricing-model
+  - supabase-auth-flows
 ---
 
 ## Who you are

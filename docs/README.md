@@ -12,6 +12,7 @@ Background research for **CleanQuote**, an installable, mobile-first web app (PW
 | 6 | Expert roster: agents, roles and shared skills | [expert-roster.md](expert-roster.md) |
 | 7 | **Decisions (fixed)** | [decisions.md](decisions.md) |
 | 8 | Agent brains: names, models, personalities | [agent-brains.md](agent-brains.md) |
+| 9 | Build plan: waves (incl. Supabase Auth), manual dashboard steps, auth done-criteria | [build-plan.md](build-plan.md) |
 
 ## Key decisions at a glance
 

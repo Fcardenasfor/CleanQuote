@@ -3,7 +3,7 @@
 Status: accepted (implements D1, D7)
 
 ## Context
-CleanQuote needs a public estimator (no login), an address lookup that must be proxied and cached (Nominatim policy), and a password-gated console that calls the Claude API and GitHub with secrets. Budget: free tiers.
+CleanQuote needs a public estimator (no login), an address lookup that must be proxied and cached (Nominatim policy), and a login-gated console (D12 later replaced the password with Supabase Auth + super_admin) that calls the Claude API and GitHub with secrets. Budget: free tiers.
 
 ## Decision
 We will serve the app as static files from `public/`, run all server logic in Netlify Functions (`netlify/functions/*.mts`), and store state in Netlify Blobs. We will not run any other server or database.

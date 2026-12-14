@@ -6,7 +6,7 @@ user-invocable: false
 
 # credit-efficiency
 
-Shared by: orchestrator, meta-agent, software-architect, nominatim-integration-expert, mobile-pwa-expert, security-expert, agent-console-engineer, ui-designer-apple-liquid-glass, ux-designer-apple-hig, qa-engineer, netlify-engineer, pricing-domain-expert
+Shared by: orchestrator, meta-agent, software-architect, nominatim-integration-expert, mobile-pwa-expert, security-expert, agent-console-engineer, ui-designer-apple-liquid-glass, ux-designer-apple-hig, qa-engineer, netlify-engineer, pricing-domain-expert, supabase-auth-engineer
 
 - Read only the files the task needs; use Grep/Glob before Read; read line ranges of big files.
 - Never re-read a file you just wrote or edited; never re-read docs already summarised in the task prompt.

@@ -19,6 +19,7 @@ skills:
   - rate-limiting-cost-guards
   - github-actions-ci
   - free-tier-cost-awareness
+  - supabase-jwt-role-guard
 ---
 
 ## Who you are

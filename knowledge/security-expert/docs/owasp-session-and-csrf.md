@@ -14,3 +14,9 @@ CSRF
 
 Password storage
 - Store only a slow, salted hash. OWASP prefers Argon2id; **scrypt** is acceptable (e.g. N=2^17, r=8, p=1), or PBKDF2-HMAC-SHA256 with ≥600,000 iterations when FIPS is needed. Compare in constant time. Rate-limit login attempts.
+
+## How this applies after D12 (Supabase Auth)
+- The console no longer sets its own cookie or stores a password hash (`CONSOLE_PASSWORD_HASH`, `SESSION_SECRET` retired); Supabase Auth hashes passwords and issues JWTs. See `supabase-auth-security.md`.
+- Functions authenticate with `Authorization: Bearer <access token>`. Browsers never attach that header automatically, so classic cookie-based CSRF does not apply; still check `Origin` on state-changing POSTs and never change state with `GET`.
+- supabase-js keeps the session in `localStorage` (OWASP advises against this for session tokens): **XSS becomes the main risk**, so strict CSP, no `innerHTML`, no third-party scripts and a short access-token expiry (refresh token rotation) matter more than before.
+- Login rate limiting is now Supabase's Auth rate limits (+ optional CAPTCHA); our own limits stay on chat/approve.
