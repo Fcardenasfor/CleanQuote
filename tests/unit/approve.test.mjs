@@ -7,7 +7,7 @@ const sb = await startSupabase(0);
 const gh = await startGitHub(0, { seed: { "README.md": "# CleanQuote\n", "public/data/rates.json": '{"v":1}\n', "docs/other.md": "other\n" } });
 Object.assign(process.env, {
   CQ_BLOBS: "memory", SUPABASE_URL: sb.url, SUPABASE_PUBLISHABLE_KEY: "sb_publishable_test",
-  GITHUB_API_URL: gh.url, GITHUB_TOKEN: "test-token", GITHUB_REPO: "Fcardenasfor/CleanQuote", GITHUB_BRANCH: "main",
+  GITHUB_API_URL: gh.url, GITHUB_TOKEN: "test-token", GITHUB_REPO: "Fcardenasfor/XpressQuote", GITHUB_BRANCH: "main",
 });
 const { default: approve } = await import("../../netlify/functions/proposal-approve.mts");
 const { resetMemoryStores, store } = await import("../../shared/blobs.ts");
@@ -56,7 +56,7 @@ test("happy path: multi-file atomic commit on main via Git Data API, never force
   const { proposal } = await r.json();
   assert.equal(proposal.status, "approved");
   assert.equal(proposal.commitSha, gh.head);
-  assert.equal(proposal.commitUrl, `https://github.com/Fcardenasfor/CleanQuote/commit/${gh.head}`);
+  assert.equal(proposal.commitUrl, `https://github.com/Fcardenasfor/XpressQuote/commit/${gh.head}`);
   assert.equal(proposal.decidedBy, admin.email);
   assert.ok(!("lock" in proposal));
   assert.equal(gh.fileAt("README.md"), "# CleanQuote v2\n");
@@ -67,7 +67,7 @@ test("happy path: multi-file atomic commit on main via Git Data API, never force
   assert.deepEqual(state.parents, [before]);
   assert.equal(state.message, "Update rates and docs\n\nProposed-by: pricing-domain-expert via CleanQuote Agent Console\nApproved-by: admin@example.test");
   const w = writes();
-  assert.deepEqual(w.map((x) => x.method + " " + x.path.replace("/repos/Fcardenasfor/CleanQuote/", "")),
+  assert.deepEqual(w.map((x) => x.method + " " + x.path.replace("/repos/Fcardenasfor/XpressQuote/", "")),
     ["POST git/blobs", "POST git/blobs", "POST git/blobs", "POST git/trees", "POST git/commits", "PATCH git/refs/heads/main"]);
   assert.equal(w.at(-1).body.force, false);
   assert.ok(w.every((x) => x.body.encoding === undefined || x.body.encoding === "utf-8"));

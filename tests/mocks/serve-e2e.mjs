@@ -21,7 +21,7 @@ const env = {
   ANTHROPIC_API_KEY: "test-key",
   GITHUB_API_URL: "http://127.0.0.1:9104",
   GITHUB_TOKEN: "test-token",
-  GITHUB_REPO: "Fcardenasfor/CleanQuote",
+  GITHUB_REPO: "Fcardenasfor/XpressQuote",
   GITHUB_BRANCH: "main",
   CSP_EXTRA_CONNECT: "http://127.0.0.1:9102",
   CQ_BLOBS: "memory",

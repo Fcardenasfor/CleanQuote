@@ -10,7 +10,7 @@ const sb = await startSupabase(0), ai = await startAnthropic(0), gh = await star
 Object.assign(process.env, {
   CQ_BLOBS: "memory", SUPABASE_URL: sb.url, SUPABASE_PUBLISHABLE_KEY: "sb_publishable_test",
   ANTHROPIC_BASE_URL: ai.url, ANTHROPIC_API_KEY: "test-key", GITHUB_API_URL: gh.url, GITHUB_TOKEN: "test-token",
-  GITHUB_REPO: "Fcardenasfor/CleanQuote", GITHUB_BRANCH: "main",
+  GITHUB_REPO: "Fcardenasfor/XpressQuote", GITHUB_BRANCH: "main",
 });
 delete process.env.AGENT_DAILY_MESSAGE_CAP;
 const { default: chat } = await import("../../netlify/functions/agent-chat.mts");
@@ -131,7 +131,7 @@ test("read_file reads main via the contents API", async () => {
   const tr = ai.requests[1].body.messages[2].content[0];
   assert.equal(tr.content, '{"version":"x"}\n');
   const g = gh.requests[0];
-  assert.equal(g.path, "/repos/Fcardenasfor/CleanQuote/contents/public/data/rates.json?ref=main");
+  assert.equal(g.path, "/repos/Fcardenasfor/XpressQuote/contents/public/data/rates.json?ref=main");
   assert.equal(g.headers["x-github-api-version"], "2026-03-10");
   assert.equal(g.headers.accept, "application/vnd.github+json");
 });

@@ -10,7 +10,7 @@ export type GitHubConfig = { api: string; owner: string; repo: string; branch: s
 
 export function githubConfig(): GitHubConfig | null {
   const token = process.env.GITHUB_TOKEN || "";
-  const [owner, repo] = (process.env.GITHUB_REPO || "Fcardenasfor/CleanQuote").split("/");
+  const [owner, repo] = (process.env.GITHUB_REPO || "Fcardenasfor/XpressQuote").split("/");
   if (!token || !owner || !repo) return null;
   return {
     api: ((!(globalThis as any).Netlify && process.env.GITHUB_API_URL) || "https://api.github.com").replace(/\/+$/, ""),

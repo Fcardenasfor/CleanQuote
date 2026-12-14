@@ -40,7 +40,7 @@ Last verified run: 70/70 unit tests, 85 Playwright tests passed on desktop and i
 |---|---|---|
 | `ANTHROPIC_API_KEY` | **yes** | Agent chat (Claude API) |
 | `GITHUB_TOKEN` | **yes** | Fine-grained PAT, this repo only, Contents read/write; used to read files and commit approved proposals |
-| `GITHUB_REPO` / `GITHUB_BRANCH` | no | `Fcardenasfor/CleanQuote` / `main` |
+| `GITHUB_REPO` / `GITHUB_BRANCH` | no | `Fcardenasfor/XpressQuote` / `main` |
 | `SUPABASE_URL` | no | `https://<ref>.supabase.co` (also baked into the browser config at build time) |
 | `SUPABASE_PUBLISHABLE_KEY` | no (public) | `sb_publishable_...` key. Never use the secret / `service_role` key anywhere |
 | `GEOCODER_URL` / `GEOCODER_UA` | no | `https://nominatim.openstreetmap.org` / `CleanQuote/1.0 (+https://<your-site>)` (Nominatim policy requires an identifying UA) |
