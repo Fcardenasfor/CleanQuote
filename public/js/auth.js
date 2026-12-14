@@ -1,7 +1,24 @@
 // Browser auth wrapper around supabase-js (global window.supabase from /vendor/supabase.js).
-import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "/js/config.js";
+import * as built from "/js/config.js";
+
+// Build-time config first; if the build had no SUPABASE_* env vars, ask the server at runtime.
+let SUPABASE_URL = built.SUPABASE_URL;
+let SUPABASE_PUBLISHABLE_KEY = built.SUPABASE_PUBLISHABLE_KEY;
+if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
+  try {
+    const r = await fetch("/api/auth-config", { headers: { accept: "application/json" } });
+    if (r.ok) ({ url: SUPABASE_URL, publishableKey: SUPABASE_PUBLISHABLE_KEY } = await r.json());
+  } catch { /* stays unconfigured */ }
+}
 
 let client = null;
+
+/** Why sign-in can't run, or "" when it can. */
+export function configProblem() {
+  if (!window.supabase?.createClient) return "The sign-in library didn't load. Refresh the page and try again.";
+  if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) return "Sign-in isn't set up yet: SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY are missing.";
+  return "";
+}
 
 export function isConfigured() {
   return Boolean(SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY && window.supabase?.createClient);

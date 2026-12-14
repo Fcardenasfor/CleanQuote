@@ -1,6 +1,6 @@
 // Account pages: login, signup, reset. Binds to the DOM contract; no innerHTML.
 import {
-  isConfigured, getUser, onAuthChange, signOut, signUp, signIn, signInWithGoogle,
+  isConfigured, configProblem, getUser, onAuthChange, signOut, signUp, signIn, signInWithGoogle,
   requestPasswordReset, updatePassword, nextFromLocation, safeNext, initNavAccount,
 } from "/js/auth.js";
 
@@ -20,12 +20,25 @@ const goNext = () => {
   location.assign(stored ? safeNext(stored) : nextFromLocation());
 };
 const GENERIC = "Something went wrong. Please try again.";
+// Turn a Supabase auth error into a clear message (falls back to Supabase's own text).
+const authMessage = (error, fallback) => {
+  const code = error?.code ?? "";
+  const text = error?.message ?? "";
+  if (code === "invalid_credentials" || /invalid login credentials/i.test(text)) return "Incorrect email or password.";
+  if (code === "email_not_confirmed" || /email not confirmed/i.test(text)) return "Confirm your email first: open the link we sent you, then sign in.";
+  if (code === "weak_password" || /password/i.test(text)) return `That password isn't accepted: ${text || "try a longer one."}`;
+  if (code === "over_email_send_rate_limit" || code === "over_request_rate_limit" || error?.status === 429) return "Too many attempts. Please wait a few minutes and try again.";
+  if (code === "signup_disabled" || /signups? not allowed/i.test(text)) return "New sign-ups are turned off for this site.";
+  if (code === "email_address_invalid" || /invalid.*email|email.*invalid/i.test(text)) return "That email address doesn't look valid.";
+  if (code === "validation_failed" && text) return text;
+  return text ? `${fallback} (${text})` : fallback;
+};
 
 function disable(...ids) { ids.forEach((id) => $(id) && ($(id).disabled = true)); }
 
 async function main() {
   if (!isConfigured()) {
-    say("Sign-in isn't set up yet.", true);
+    say(configProblem() || "Sign-in isn't set up yet.", true);
     disable("login-submit", "signup-submit", "reset-submit", "update-submit", "google-btn");
     return;
   }
@@ -65,9 +78,9 @@ async function main() {
       say("Signing in...");
       try {
         const { error } = await signIn($("login-email").value.trim(), $("login-password").value);
-        if (error) return say("Incorrect email or password.", true);
+        if (error) return say(authMessage(error, "We couldn't sign you in."), true);
         goNext();
-      } catch { say(GENERIC, true); } finally { busy(btn, false); }
+      } catch (err) { say(`${GENERIC} (${err?.message ?? "network error"})`, true); } finally { busy(btn, false); }
     });
   }
 
@@ -81,15 +94,11 @@ async function main() {
       say("Creating your account...");
       try {
         const { error } = await signUp($("signup-email").value.trim(), password);
-        // Same message whether or not the address already exists (no account enumeration).
-        if (error) {
-          return /password/i.test(error.message ?? "")
-            ? say("That password isn't strong enough. Try a longer one.", true)
-            : say(GENERIC, true);
-        }
+        // Supabase itself avoids account enumeration (an existing address gets the same success reply).
+        if (error) return say(authMessage(error, "We couldn't create your account."), true);
         say("Check your email to finish creating your account.");
         $("signup-form").reset();
-      } catch { say(GENERIC, true); } finally { busy(btn, false); }
+      } catch (err) { say(`${GENERIC} (${err?.message ?? "network error"})`, true); } finally { busy(btn, false); }
     });
   }
 
