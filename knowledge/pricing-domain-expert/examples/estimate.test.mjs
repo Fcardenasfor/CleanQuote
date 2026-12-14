@@ -31,10 +31,20 @@ test("minimum charge and unknown location warning", () => {
   assert.match(r.warnings[0], /to be confirmed/);
 });
 
-test("outside service area warns and adds no travel fee", () => {
-  const r = estimate({ rooms: { kitchen: 3 }, type: "standard", distanceKm: 80 }, rates);
-  assert.ok(r.warnings.some((w) => w.includes("Outside service area")));
-  assert.ok(!r.lines.some((l) => l.label === "Travel"));
+test("outside service area returns a custom-quote result with no price or range", () => {
+  const r = estimate({ rooms: { kitchen: 3 }, type: "deep", addOns: { oven: 1 }, distanceKm: 80 }, rates);
+  assert.equal(r.status, "custom_quote");
+  assert.equal(r.total, null);
+  assert.equal(r.range, null);
+  assert.equal(r.crewHours, null);
+  assert.deepEqual(r.lines, []);
+  assert.match(r.warnings[0], /request a custom quote/);
+});
+
+test("exactly at the max radius is still priced", () => {
+  const r = estimate({ rooms: { kitchen: 3 }, type: "standard", distanceKm: 60 }, rates);
+  assert.equal(r.status, "estimate");
+  assert.equal(r.total, 171);   // 3*45 + (60-15)*0.8
 });
 
 test("money formatting", () => assert.equal(formatMoney(442, "USD"), "$442"));

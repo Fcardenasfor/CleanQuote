@@ -20,7 +20,7 @@ Keep the pricing engine a **pure function** (`estimate(input, rates) → breakdo
 | Condition multiplier | Light 0.9 · Normal 1.0 · Heavy 1.3 |
 | Add-ons | flat or per unit: inside oven, inside fridge, interior windows (per window), cabinets, laundry, balcony, pets |
 | Frequency discount | weekly −15%, bi-weekly −10%, monthly −5% (recurring only) |
-| Travel / service-area fee | free inside radius R; per-km/mi beyond; "outside service area" beyond max |
+| Travel / service-area fee | free inside radius R; per-km/mi beyond; beyond max radius: **no price shown, only "Request a custom quote"** (D11) |
 | Minimum charge | e.g. never below the 2-hour minimum |
 | Range | show `total ± 10–15%` plus an estimated duration (crew hours) |
 
@@ -80,7 +80,7 @@ Useful parameters: `limit` (default 10, max 40), `countrycodes` (comma list of I
 3. Several results → show a list; the user picks one (never silently pick the first).
 4. Precision check: if no `house_number` or `place_rank < 26`, warn "address is approximate".
 5. Country check: `address.country_code` must be in the allowed list.
-6. Service area: haversine distance from `BASE_LAT/BASE_LON` → inside radius / surcharge band / outside (offer "request a custom quote").
+6. Service area: haversine distance from `BASE_LAT/BASE_LON` → inside radius / surcharge band / outside (show only "Request a custom quote", no price or range: D11).
 7. "Use my location": browser Geolocation (user-triggered, HTTPS only) → one `/reverse?format=jsonv2&lat&lon&zoom=18&addressdetails=1` call.
 
 ### Rate limiting and caching on Netlify

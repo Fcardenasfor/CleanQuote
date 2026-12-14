@@ -14,3 +14,4 @@ These are fixed until the user changes them. Agents must not break them. To prop
 | D8 | **Credit efficiency:** agents work to use as few credits as possible (see the `credit-efficiency` skill). The app calls the Claude API **only when a user sends a message in the Agent Console**. | 2026-12-13 |
 | D9 | **Free tiers by default:** no paid services or subscriptions required; Claude API usage is the only spend. No Capacitor or app-store wrapper for now. | 2026-12-13 |
 | D10 | **Agent team:** project subagents in `.claude/agents/` with project skills in `.claude/skills/`. The orchestrator runs the experts, in parallel where possible, and all handoffs go through it. | 2026-12-13 |
+| D11 | **Outside the service area means a custom quote only.** When the address is beyond the maximum service radius, the app shows only "Request a custom quote" and hides any price, range or crew-hours. `estimate()` returns `status: "custom_quote"` with null amounts. | 2026-12-14 |

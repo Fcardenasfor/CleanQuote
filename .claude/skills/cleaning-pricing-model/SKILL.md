@@ -14,7 +14,7 @@ Line items (all values from `public/data/rates.json`, none hard-coded):
 3. Condition: light 0.9, normal 1.0, heavy 1.3.
 4. Add-ons: flat or per unit (oven, fridge, windows/each, cabinets, laundry, balcony, pets).
 5. Frequency discount (recurring only): weekly −15%, bi-weekly −10%, monthly −5%.
-6. Travel fee: from `geo-service-areas`.
+6. Travel fee: from `geo-service-areas`. **Outside the service area: return `status: "custom_quote"`, `total/range/crewHours: null`, no lines; never show a price or range (D11).**
 7. Minimum charge.
 8. Output: subtotal per line, total, range `±rangePct`, estimated crew-hours, currency, guidance text.
 Rules: round only at display (2 dp internally, whole currency units displayed); version the rates file (`"version"`); every line explained in the UI breakdown. Details: `docs/01-use-case-and-nominatim.md`.
