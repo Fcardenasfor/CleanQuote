@@ -1,5 +1,5 @@
 // CleanQuote service worker. Bump VERSION on every shell change.
-const VERSION = "v3";
+const VERSION = "v4";
 const SHELL_CACHE = `cq-shell-${VERSION}`;
 const PAGE_CACHE = `cq-pages-${VERSION}`;
 const SHELL = [

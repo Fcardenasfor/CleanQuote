@@ -5,7 +5,7 @@ test("manifest linked and valid; SW registers and controls the page", async ({ p
   const href = await page.locator('link[rel="manifest"]').getAttribute("href");
   expect(href).toBeTruthy();
   const m = await (await page.request.get(href)).json();
-  expect(m.name).toBe("CleanQuote");
+  expect(m.name).toBe("SunshineQuotes");
   expect(m.icons.length).toBeGreaterThan(0);
   await page.evaluate(() => navigator.serviceWorker.ready);
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller), { timeout: 10_000 }).toBe(true).catch(async () => {

@@ -1,6 +1,6 @@
 {
-  "name": "CleanQuote",
-  "short_name": "CleanQuote",
+  "name": "SunshineQuotes",
+  "short_name": "SunshineQuotes",
   "description": "Instant cleaning estimates for any US address.",
   "start_url": "/",
   "scope": "/",

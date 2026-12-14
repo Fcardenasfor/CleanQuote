@@ -57,7 +57,7 @@ function chooseAddress(c) {
   address = c;
   if (!c.covered) {
     ui.notCovered.hidden = false;
-    setStatus("CleanQuote covers US addresses only for now. No price is shown.");
+    setStatus("SunshineQuotes covers US addresses only for now. No price is shown.");
     ui.notCovered.querySelector("a, button")?.focus?.();
     return;
   }
@@ -191,7 +191,7 @@ function renderEstimate(est) {
   if (est.status !== "ok") {
     ui.result.hidden = true;
     ui.notCovered.hidden = false;
-    setStatus("CleanQuote covers US addresses only for now. No price is shown.");
+    setStatus("SunshineQuotes covers US addresses only for now. No price is shown.");
     return;
   }
   $("result-title").textContent = "Your estimate";
@@ -220,7 +220,7 @@ function quoteText() {
   if (!lastEstimate || lastEstimate.status !== "ok") return "";
   const e = lastEstimate;
   const lines = e.lines.map((l) => `- ${l.label}: ${formatMoney(l.amount)}`).join("\n");
-  return `CleanQuote estimate for ${address.label}\nTotal: ${formatMoney(e.total)} (range ${formatMoney(e.range.low)} to ${formatMoney(e.range.high)})\n${lines}\nThis is an estimate, not a final price. Valid ${e.validityDays} days.`;
+  return `SunshineQuotes estimate for ${address.label}\nTotal: ${formatMoney(e.total)} (range ${formatMoney(e.range.low)} to ${formatMoney(e.range.high)})\n${lines}\nThis is an estimate, not a final price. Valid ${e.validityDays} days.`;
 }
 
 async function shareQuote() {
@@ -228,7 +228,7 @@ async function shareQuote() {
   if (!text) return;
   const note = $("share-status");
   try {
-    if (navigator.share) { await navigator.share({ title: "CleanQuote estimate", text }); note.textContent = "Shared."; return; }
+    if (navigator.share) { await navigator.share({ title: "SunshineQuotes estimate", text }); note.textContent = "Shared."; return; }
     await navigator.clipboard.writeText(text);
     note.textContent = "Estimate copied. Paste it into a message or email to the cleaner.";
   } catch (e) {
