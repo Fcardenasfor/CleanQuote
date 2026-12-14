@@ -1,1 +1,9 @@
 node_modules/
+.netlify/
+.env
+.env.local
+shared/generated/
+public/js/config.js
+public/vendor/
+test-results/
+playwright-report/

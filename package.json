@@ -1,0 +1,29 @@
+{
+  "name": "cleanquote",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CleanQuote: instant cleaning estimates (static PWA + Netlify Functions).",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "npm run build && npx --yes netlify-cli dev",
+    "dev:lite": "npm run build && node scripts/dev.mjs",
+    "test": "node --test \"tests/unit/**/*.test.mjs\"",
+    "test:e2e": "playwright test",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "pretest": "node scripts/build-agents.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.1.13",
+    "@supabase/supabase-js": "2.120.0",
+    "jose": "6.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0",
+    "smol-toml": "1.9.1"
+  }
+}

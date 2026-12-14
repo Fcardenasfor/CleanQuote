@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a84ff"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/app.css">
+<script type="module" src="/js/sw-register.js"></script>
+<title>Setup and deploy guide | CleanQuote</title>
+<meta name="description" content="Step-by-step: Supabase, Google sign-in, Netlify and deploy.">
+</head>
+<body data-page="guide">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="/">CleanQuote</a>
+ <nav class="site-nav" aria-label="Main"><a class="nav-link" href="/">Estimate</a><a class="nav-link" href="/how-it-works/">How it works</a>
+  <a class="nav-link" href="/resources/">Resources</a><a class="nav-link" href="/guide/" aria-current="page">Guide</a><a class="nav-link" href="/console/">Agents</a><a class="nav-link" id="nav-account" href="/account/login/">Sign in</a></nav>
+ <button type="button" id="install-btn" class="btn btn-secondary" hidden>Install app</button></header>
+<main id="main" class="page">
+<h1>Setup and deploy guide</h1>
+<p class="lead">Do these once, in order. The estimator works for everyone with no setup beyond deploying. Steps 1 to 6 turn on sign-in and the Agents console. Links to the official docs are on the <a href="/resources/">Resources</a> page.</p>
+<ol class="steps stack">
+<li><h2>Create a Supabase project</h2>
+ <p>Create a Free project at supabase.com. Copy the <strong>Project URL</strong> and the <strong>publishable key</strong> (Project Settings, API). You will paste them into Netlify in step 7. Never copy the secret or service_role key anywhere.</p></li>
+<li><h2>Set the URL configuration</h2>
+ <p>In Authentication, URL Configuration, set the <strong>Site URL</strong> to your Netlify site URL. Under Redirect URLs, add only these exact addresses (replace the host with your own):</p>
+ <ul><li><code>https://YOUR-SITE.netlify.app/account/reset/</code></li><li><code>https://YOUR-SITE.netlify.app/account/login/</code></li><li><code>https://YOUR-SITE.netlify.app/console/</code></li></ul></li>
+<li><h2>Turn on Google sign-in</h2>
+ <p>In Google Cloud, create an OAuth client (type Web application) with the authorized redirect URI <code>https://YOUR-REF.supabase.co/auth/v1/callback</code>. In Supabase, Authentication, Providers, Google, paste the client ID and secret and enable it. That secret stays in Supabase and never goes in our code.</p></li>
+<li><h2>Harden sign-in</h2>
+ <p>Turn on email confirmation and CAPTCHA (hCaptcha or Turnstile, both free). Turn on multi-factor authentication for your Supabase dashboard account.</p></li>
+<li><h2>Run the migration</h2>
+ <p>Open the SQL editor and run <code>supabase/migrations/0001_profiles.sql</code> from the repository. It creates the <code>profiles</code> table with row level security.</p></li>
+<li><h2>Make yourself super admin</h2>
+ <p>Create your account on the <a href="/account/signup/">sign-up page</a>, then find your user id in Authentication, Users. In the SQL editor run:</p>
+ <pre tabindex="0" aria-label="Code example"><code>update public.profiles set role = 'super_admin' where id = 'YOUR-USER-ID';</code></pre>
+ <p>Only the SQL editor can change a role. Signed-in users cannot.</p></li>
+<li><h2>Set Netlify environment variables</h2>
+ <p>In Netlify, Site configuration, Environment variables. Secrets (mark as secret, scope to Functions): <code>ANTHROPIC_API_KEY</code> and <code>GITHUB_TOKEN</code> (a fine-grained token limited to this repository, with Contents read and write, and an expiry). Other variables: <code>SUPABASE_URL</code>, <code>SUPABASE_PUBLISHABLE_KEY</code>, <code>GITHUB_REPO</code> (<code>Fcardenasfor/CleanQuote</code>), <code>GITHUB_BRANCH</code> (<code>main</code>), <code>GEOCODER_URL</code> (<code>https://nominatim.openstreetmap.org</code>), <code>GEOCODER_UA</code> (an identifying name and contact URL for your site), and optionally <code>AGENT_DAILY_MESSAGE_CAP</code> and <code>AGENT_MAX_TOKENS</code>.</p></li>
+<li><h2>Deploy</h2>
+ <p>Connect the GitHub repository to a new Netlify site. Build command <code>npm run build</code>, publish directory <code>public</code>; both are set in <code>netlify.toml</code>. Netlify deploys on every push to <code>main</code>. To run locally, use <code>npm install</code> then <code>npm run dev</code>, or <code>npm run dev:lite</code> if you don't have the Netlify CLI.</p></li>
+<li><h2>Check it works</h2>
+ <p>Get an estimate for a US address while signed out. Sign in, open <a href="/console/">Agents</a>, and send one message. A signed-out visitor or a regular user must be refused.</p></li>
+</ol>
+</main>
+<div id="update-banner" class="toast" role="status" hidden>A new version is ready. <button type="button" id="update-reload-btn" class="btn btn-small">Reload</button></div>
+<div id="ios-install-hint" class="toast" role="note" hidden>To install, tap Share, then Add to Home Screen. <button type="button" id="ios-install-close" class="btn btn-small">Close</button></div>
+<footer class="site-footer"><nav class="footer-nav" aria-label="Footer"><a href="/">Estimate</a><a href="/how-it-works/">How it works</a>
+  <a href="/resources/">Resources</a><a href="/guide/">Guide</a><a href="/console/">Agents</a><a href="/account/login/">Sign in</a>
+  <a href="/account/signup/">Create account</a><a href="https://github.com/Fcardenasfor/CleanQuote" rel="noopener">GitHub</a></nav>
+ <p class="attribution">Address data © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a>, via Nominatim.</p></footer>
+
+</body>
+</html>

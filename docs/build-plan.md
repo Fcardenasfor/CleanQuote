@@ -12,7 +12,7 @@ The orchestrator (Conrad) runs these waves. Experts within a wave work **in para
 
 ## Manual steps (a human, once, in dashboards)
 1. Create a Supabase project (Free). Copy the **Project URL** and the **publishable key** to Netlify env (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`). Don't copy the secret key anywhere.
-2. Auth → URL Configuration: Site URL = the Netlify URL. Allow-list only the exact redirect URLs (`/account/reset.html`, `/console/`).
+2. Auth → URL Configuration: Site URL = the Netlify URL. Allow-list only the exact redirect URLs (`/account/reset/`, `/console/`).
 3. Auth → Providers → Google:
    - create an OAuth client in Google Cloud with authorized redirect URI `https://<ref>.supabase.co/auth/v1/callback`;
    - paste the client ID and secret into Supabase. That secret stays in Supabase and never touches our code.

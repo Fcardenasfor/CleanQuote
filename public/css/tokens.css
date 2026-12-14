@@ -1,0 +1,62 @@
+/* CleanQuote tokens. Liquid Glass only on controls/navigation; content stays solid. */
+:root {
+  color-scheme: light dark;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --bg: #f2f4f8;
+  --surface: #ffffff;
+  --surface-2: #eef1f6;
+  --text: #111827;
+  --text-muted: #4b5563;
+  --border: #c9d0dc;
+  --accent: #005fcc;
+  --accent-strong: #004aa3;
+  --on-accent: #ffffff;
+  --danger: #b42318;
+  --danger-bg: #fdeceb;
+  --success: #067647;
+  --success-bg: #e6f6ee;
+  --warn: #8a4b00;
+  --warn-bg: #fff3dc;
+  --add-bg: #ddf4e4; --add-fg: #0b4a25;
+  --del-bg: #fde3e1; --del-fg: #7a1710;
+  --glass-fill: rgb(255 255 255 / 0.72);
+  --glass-border: rgb(255 255 255 / 0.65);
+  --glass-shadow: 0 8px 32px rgb(0 0 0 / 0.12);
+  --glass-blur: blur(20px) saturate(180%);
+  --radius-control: 14px;
+  --radius-card: 18px;
+  --radius-sheet: 24px;
+  --target: 44px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --dur: 220ms;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0f14; --surface: #151b23; --surface-2: #1d2530;
+    --text: #f3f4f6; --text-muted: #c4cad4; --border: #3a4553;
+    --accent: #6cb0ff; --accent-strong: #9cc8ff; --on-accent: #001a38;
+    --danger: #ff9b92; --danger-bg: #3a1714;
+    --success: #6fdc9f; --success-bg: #11301f;
+    --warn: #ffc873; --warn-bg: #36270b;
+    --add-bg: #12351f; --add-fg: #b6f0c9;
+    --del-bg: #3d1a17; --del-fg: #ffc4be;
+    --glass-fill: rgb(28 32 38 / 0.72); --glass-border: rgb(255 255 255 / 0.14);
+    --glass-shadow: 0 8px 32px rgb(0 0 0 / 0.45);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root { --glass-fill: var(--surface); --glass-blur: none; }
+}
+@media (prefers-contrast: more) {
+  :root { --glass-fill: var(--surface); --glass-blur: none; --glass-border: var(--text); --border: var(--text-muted); }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur: 0ms; }
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

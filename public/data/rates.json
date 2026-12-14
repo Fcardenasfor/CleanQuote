@@ -1,0 +1,43 @@
+{
+  "version": "2026-12-14",
+  "currency": "USD",
+  "coverage": { "countryCodes": ["us"] },
+  "rooms": {
+    "bedroom": { "label": "Bedrooms", "price": 25, "default": 2, "max": 10 },
+    "bathroom": { "label": "Bathrooms", "price": 35, "default": 1, "max": 10 },
+    "kitchen": { "label": "Kitchens", "price": 45, "default": 1, "max": 3 },
+    "living": { "label": "Living areas", "price": 25, "default": 1, "max": 5 },
+    "office": { "label": "Home offices", "price": 30, "default": 0, "max": 5 },
+    "other": { "label": "Other spaces (hall, laundry, etc.)", "price": 20, "default": 0, "max": 10 }
+  },
+  "perSqFt": 0.12,
+  "sqft": { "min": 200, "max": 10000 },
+  "types": {
+    "standard": { "label": "Standard", "description": "Regular upkeep: dusting, vacuuming, mopping, kitchen and bathroom wipe-down.", "multiplier": 1 },
+    "deep": { "label": "Deep clean", "description": "Top-to-bottom: baseboards, grout, behind appliances and built-up grime.", "multiplier": 1.6 },
+    "moveInOut": { "label": "Move-in / move-out", "description": "Empty-home clean, inside cabinets and appliances included.", "multiplier": 2 },
+    "postConstruction": { "label": "Post-construction", "description": "Dust and debris removal after renovation or building work.", "multiplier": 2.5 }
+  },
+  "conditions": {
+    "light": { "label": "Light", "multiplier": 0.9 },
+    "normal": { "label": "Normal", "multiplier": 1 },
+    "heavy": { "label": "Heavy", "multiplier": 1.3 }
+  },
+  "addOns": {
+    "oven": { "label": "Inside oven", "price": 30, "perUnit": false },
+    "fridge": { "label": "Inside fridge", "price": 25, "perUnit": false },
+    "windows": { "label": "Interior windows", "price": 6, "perUnit": true, "unitLabel": "windows", "max": 40 },
+    "pets": { "label": "Pet hair treatment", "price": 20, "perUnit": false },
+    "laundry": { "label": "Laundry (wash, dry, fold)", "price": 15, "perUnit": true, "unitLabel": "loads", "max": 10 }
+  },
+  "frequencies": {
+    "once": { "label": "One time", "discount": 0 },
+    "weekly": { "label": "Weekly (15% off)", "discount": 0.15 },
+    "biweekly": { "label": "Every 2 weeks (10% off)", "discount": 0.1 },
+    "monthly": { "label": "Monthly (5% off)", "discount": 0.05 }
+  },
+  "minimumCharge": 120,
+  "hourlyRate": 45,
+  "rangePct": 0.12,
+  "validityDays": 14
+}

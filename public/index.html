@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a84ff"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/app.css">
+<script type="module" src="/js/sw-register.js"></script>
+<title>CleanQuote: instant cleaning estimates</title>
+<meta name="description" content="Get an instant, itemized cleaning estimate for any US home. No account needed.">
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="/">CleanQuote</a>
+ <nav class="site-nav" aria-label="Main"><a class="nav-link" href="/" aria-current="page">Estimate</a><a class="nav-link" href="/how-it-works/">How it works</a>
+  <a class="nav-link" href="/resources/">Resources</a><a class="nav-link" href="/guide/">Guide</a><a class="nav-link" href="/console/">Agents</a><a class="nav-link" id="nav-account" href="/account/login/">Sign in</a></nav>
+ <button type="button" id="install-btn" class="btn btn-secondary" hidden>Install app</button></header>
+<main id="main" class="page">
+<h1>Get a cleaning estimate</h1>
+<p class="lead">Enter your US address, tell us about your home, and see an itemized estimate in under a minute. No account needed.</p>
+
+<section class="card glass stack" aria-labelledby="step1-h">
+ <h2 id="step1-h">1. Your address</h2>
+ <form id="address-form" class="stack" novalidate>
+  <div class="field">
+   <label class="field-label" for="address-input">Home address</label>
+   <input id="address-input" type="search" name="address" autocomplete="street-address" placeholder="123 Main St, Springfield, IL" required minlength="5" maxlength="200" aria-describedby="address-hint">
+   <p class="field-hint" id="address-hint">Street, city and state. We search only when you press Find address.</p>
+  </div>
+  <div class="actions"><button id="address-search-btn" type="submit" class="btn btn-primary">Find address</button>
+   <button id="use-location-btn" type="button" class="btn btn-secondary">Use my location</button></div>
+ </form>
+ <p id="address-status" class="status-text" aria-live="polite"></p>
+ <ul id="address-results" class="option-list" aria-label="Address matches"></ul>
+ <details id="manual-address" class="field" hidden>
+  <summary>Enter state and ZIP code instead</summary>
+  <form id="manual-form" class="stack" novalidate>
+   <div class="field"><label class="field-label" for="manual-state">State</label>
+    <select id="manual-state" name="state" autocomplete="address-level1"><option value="">Choose a state</option></select></div>
+   <div class="field"><label class="field-label" for="manual-zip">ZIP code</label>
+    <input id="manual-zip" name="zip" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code"></div>
+   <button id="manual-submit" type="submit" class="btn btn-secondary">Use this location</button>
+  </form>
+ </details>
+ <div id="address-selected" class="selected-address" hidden>
+  <p><span class="field-label">Address:</span> <span id="address-selected-label"></span></p>
+  <button id="address-change-btn" type="button" class="btn btn-small btn-secondary">Change address</button>
+ </div>
+ <div id="not-covered" class="card" role="alert" hidden>
+  <h3>US addresses only</h3>
+  <p>CleanQuote covers US addresses only for now, so we can't show a price for this address. <a href="/how-it-works/">See how estimates work</a>.</p>
+ </div>
+</section>
+
+<form id="details-form" class="card glass stack" aria-labelledby="step2-h" hidden novalidate>
+ <h2 id="step2-h">2. Your home and the clean</h2>
+ <fieldset id="type-options" class="field"></fieldset>
+ <fieldset id="condition-options" class="field"></fieldset>
+ <fieldset class="field"><legend class="field-label">Rooms</legend><div id="room-counters" class="stack"></div></fieldset>
+ <div class="field"><label class="field-label" for="area-input">Home size in square feet</label>
+  <input id="area-input" type="number" name="areaSqFt" inputmode="numeric" step="10" aria-describedby="area-hint">
+  <p id="area-hint" class="field-hint"></p></div>
+ <fieldset id="addon-options" class="field"></fieldset>
+ <fieldset id="frequency-options" class="field"></fieldset>
+ <button id="get-estimate-btn" type="submit" class="btn btn-primary">Get my estimate</button>
+</form>
+
+<section id="estimate-result" class="card glass stack" aria-live="polite" aria-labelledby="result-title" hidden>
+ <h2 id="result-title">Your estimate</h2>
+ <p id="result-total" class="result-total"></p>
+ <p id="result-range"></p>
+ <p id="result-hours"></p>
+ <table id="result-lines"><caption class="visually-hidden">Estimate breakdown</caption>
+  <thead><tr><th scope="col">Item</th><th scope="col" class="amount">Amount</th></tr></thead><tbody></tbody></table>
+ <ul id="result-warnings" class="notes" hidden></ul>
+ <p id="result-validity" class="field-hint"></p>
+</section>
+
+<section id="next-steps" class="card stack" aria-labelledby="next-h">
+ <h2 id="next-h">What happens next</h2>
+ <ol>
+  <li>Review the breakdown above. Change any detail and get a new estimate as often as you like.</li>
+  <li>Send the estimate to the cleaner or company you want to book. They confirm the final price and a time.</li>
+  <li>Save or print a copy for your records.</li>
+ </ol>
+ <div class="actions">
+  <button id="share-quote-btn" type="button" class="btn btn-primary">Share or copy estimate</button>
+  <button id="print-quote-btn" type="button" class="btn btn-secondary">Print or save as PDF</button>
+  <button id="start-over-btn" type="button" class="btn btn-secondary">Start over</button>
+ </div>
+ <p id="share-status" class="status-text" aria-live="polite"></p>
+</section>
+</main>
+<div id="update-banner" class="toast" role="status" hidden>A new version is ready. <button type="button" id="update-reload-btn" class="btn btn-small">Reload</button></div>
+<div id="ios-install-hint" class="toast" role="note" hidden>To install, tap Share, then Add to Home Screen. <button type="button" id="ios-install-close" class="btn btn-small">Close</button></div>
+<footer class="site-footer"><nav class="footer-nav" aria-label="Footer"><a href="/">Estimate</a><a href="/how-it-works/">How it works</a>
+  <a href="/resources/">Resources</a><a href="/guide/">Guide</a><a href="/console/">Agents</a><a href="/account/login/">Sign in</a>
+  <a href="/account/signup/">Create account</a><a href="https://github.com/Fcardenasfor/CleanQuote" rel="noopener">GitHub</a></nav>
+ <p class="attribution">Address data © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a>, via Nominatim.</p></footer>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a84ff"><link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/app.css">
+<script type="module" src="/js/sw-register.js"></script>
+<title>Resources | CleanQuote</title>
+<meta name="description" content="Official documentation and links CleanQuote relies on.">
+</head>
+<body data-page="resources">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><a class="brand" href="/">CleanQuote</a>
+ <nav class="site-nav" aria-label="Main"><a class="nav-link" href="/">Estimate</a><a class="nav-link" href="/how-it-works/">How it works</a>
+  <a class="nav-link" href="/resources/" aria-current="page">Resources</a><a class="nav-link" href="/guide/">Guide</a><a class="nav-link" href="/console/">Agents</a><a class="nav-link" id="nav-account" href="/account/login/">Sign in</a></nav>
+ <button type="button" id="install-btn" class="btn btn-secondary" hidden>Install app</button></header>
+<main id="main" class="page">
+<h1>Resources</h1>
+<p class="lead">Official documentation for the services CleanQuote is built on. For setup and deploy steps, see the <a href="/guide/">Guide</a>.</p>
+<section class="stack"><h2>In this site</h2><ul class="link-list"><li><a href="/guide/">Setup and deploy guide</a></li><li><a href="/how-it-works/">How it works</a></li></ul></section>
+<section class="stack"><h2>Geocoding (OpenStreetMap)</h2><ul class="link-list">
+ <li><a href="https://nominatim.org/release-docs/latest/api/Search/" rel="noopener">Nominatim Search API</a></li>
+ <li><a href="https://nominatim.org/release-docs/latest/api/Reverse/" rel="noopener">Nominatim Reverse API</a></li>
+ <li><a href="https://operations.osmfoundation.org/policies/nominatim/" rel="noopener">Nominatim usage policy</a></li>
+ <li><a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap copyright and attribution</a></li>
+</ul></section>
+<section class="stack"><h2>Netlify</h2><ul class="link-list">
+ <li><a href="https://docs.netlify.com/build/functions/overview/" rel="noopener">Netlify Functions</a></li>
+ <li><a href="https://docs.netlify.com/build/data-and-storage/netlify-blobs/" rel="noopener">Netlify Blobs</a></li>
+ <li><a href="https://docs.netlify.com/build/environment-variables/overview/" rel="noopener">Environment variables</a></li>
+ <li><a href="https://docs.netlify.com/build/configure-builds/file-based-configuration/" rel="noopener">netlify.toml file-based configuration</a></li>
+ <li><a href="https://docs.netlify.com/manage/routing/headers/" rel="noopener">Custom headers</a></li>
+ <li><a href="https://docs.netlify.com/deploy/deploy-overview/" rel="noopener">Deploys</a></li>
+ <li><a href="https://www.netlify.com/pricing/" rel="noopener">Netlify pricing</a></li>
+</ul></section>
+<section class="stack"><h2>Supabase (sign-in)</h2><ul class="link-list">
+ <li><a href="https://supabase.com/docs/guides/auth" rel="noopener">Supabase Auth</a></li>
+ <li><a href="https://supabase.com/docs/guides/auth/social-sign-in/auth-google" rel="noopener">Login with Google</a></li>
+ <li><a href="https://supabase.com/docs/guides/auth/redirect-urls" rel="noopener">Redirect URLs</a></li>
+ <li><a href="https://supabase.com/docs/guides/database/postgres/row-level-security" rel="noopener">Row Level Security</a></li>
+ <li><a href="https://supabase.com/docs/guides/auth/signing-keys" rel="noopener">JWT signing keys</a></li>
+ <li><a href="https://supabase.com/docs/reference/javascript/introduction" rel="noopener">supabase-js reference</a></li>
+</ul></section>
+<section class="stack"><h2>Claude API</h2><ul class="link-list">
+ <li><a href="https://platform.claude.com/docs/en/home" rel="noopener">Claude API documentation</a></li>
+</ul></section>
+<section class="stack"><h2>GitHub</h2><ul class="link-list">
+ <li><a href="https://docs.github.com/en/rest/repos/contents" rel="noopener">REST API: repository contents</a></li>
+ <li><a href="https://docs.github.com/en/rest/git/trees" rel="noopener">REST API: Git database</a></li>
+ <li><a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" rel="noopener">Fine-grained personal access tokens</a></li>
+</ul></section>
+<section class="stack"><h2>Progressive web apps (MDN)</h2><ul class="link-list">
+ <li><a href="https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps" rel="noopener">Progressive web apps</a></li>
+ <li><a href="https://developer.mozilla.org/en-US/docs/Web/Manifest" rel="noopener">Web app manifest</a></li>
+ <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API" rel="noopener">Service Worker API</a></li>
+</ul></section>
+<section class="stack"><h2>Design</h2><ul class="link-list">
+ <li><a href="https://developer.apple.com/design/human-interface-guidelines/" rel="noopener">Apple Human Interface Guidelines</a></li>
+</ul></section>
+<section class="stack"><h2>This project</h2><ul class="link-list">
+ <li><a href="https://github.com/Fcardenasfor/CleanQuote" rel="noopener">CleanQuote on GitHub</a></li>
+ <li><a href="https://mcp-api.netlify.app/" rel="noopener">Netlify MCP API (mcp-api.netlify.app)</a></li>
+          <li><a href="https://github.com/netlify/netlify-mcp" rel="noopener">Netlify MCP server (GitHub)</a></li>
+</ul></section>
+</main>
+<div id="update-banner" class="toast" role="status" hidden>A new version is ready. <button type="button" id="update-reload-btn" class="btn btn-small">Reload</button></div>
+<div id="ios-install-hint" class="toast" role="note" hidden>To install, tap Share, then Add to Home Screen. <button type="button" id="ios-install-close" class="btn btn-small">Close</button></div>
+<footer class="site-footer"><nav class="footer-nav" aria-label="Footer"><a href="/">Estimate</a><a href="/how-it-works/">How it works</a>
+  <a href="/resources/">Resources</a><a href="/guide/">Guide</a><a href="/console/">Agents</a><a href="/account/login/">Sign in</a>
+  <a href="/account/signup/">Create account</a><a href="https://github.com/Fcardenasfor/CleanQuote" rel="noopener">GitHub</a></nav>
+ <p class="attribution">Address data © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a>, via Nominatim.</p></footer>
+
+</body>
+</html>
