@@ -13,7 +13,7 @@ for (const p of pages) {
 }
 test("resources lists the key links", async ({ page }) => {
   await page.goto("/resources/");
-  for (const href of ["https://github.com/Fcardenasfor/SunshineQuote", "https://mcp-api.netlify.app/", "/guide/"]) {
+  for (const href of ["https://github.com/Fcardenasfor/SunshineQuotes", "https://mcp-api.netlify.app/", "/guide/"]) {
     await expect(page.locator(`a[href="${href}"]`).first()).toBeVisible();
   }
 });

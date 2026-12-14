@@ -35,7 +35,7 @@
  <pre tabindex="0" aria-label="Code example"><code>update public.profiles set role = 'super_admin' where id = 'YOUR-USER-ID';</code></pre>
  <p>Only the SQL editor can change a role. Signed-in users cannot.</p></li>
 <li><h2>Set Netlify environment variables</h2>
- <p>In Netlify, Site configuration, Environment variables. Secrets (mark as secret, scope to Functions): <code>ANTHROPIC_API_KEY</code> and <code>GITHUB_TOKEN</code> (a fine-grained token limited to this repository, with Contents read and write, and an expiry). Other variables: <code>SUPABASE_URL</code>, <code>SUPABASE_PUBLISHABLE_KEY</code>, <code>GITHUB_REPO</code> (<code>Fcardenasfor/SunshineQuote</code>), <code>GITHUB_BRANCH</code> (<code>main</code>), <code>GEOCODER_URL</code> (<code>https://nominatim.openstreetmap.org</code>), <code>GEOCODER_UA</code> (an identifying name and contact URL for your site), and optionally <code>AGENT_DAILY_MESSAGE_CAP</code> and <code>AGENT_MAX_TOKENS</code>.</p></li>
+ <p>In Netlify, Site configuration, Environment variables. Secrets (mark as secret, scope to Functions): <code>ANTHROPIC_API_KEY</code> and <code>GITHUB_TOKEN</code> (a fine-grained token limited to this repository, with Contents read and write, and an expiry). Other variables: <code>SUPABASE_URL</code>, <code>SUPABASE_PUBLISHABLE_KEY</code>, <code>GITHUB_REPO</code> (<code>Fcardenasfor/SunshineQuotes</code>), <code>GITHUB_BRANCH</code> (<code>main</code>), <code>GEOCODER_URL</code> (<code>https://nominatim.openstreetmap.org</code>), <code>GEOCODER_UA</code> (an identifying name and contact URL for your site), and optionally <code>AGENT_DAILY_MESSAGE_CAP</code> and <code>AGENT_MAX_TOKENS</code>.</p></li>
 <li><h2>Deploy</h2>
  <p>Connect the GitHub repository to a new Netlify site. Build command <code>npm run build</code>, publish directory <code>public</code>; both are set in <code>netlify.toml</code>. Netlify deploys on every push to <code>main</code>. To run locally, use <code>npm install</code> then <code>npm run dev</code>, or <code>npm run dev:lite</code> if you don't have the Netlify CLI.</p></li>
 <li><h2>Check it works</h2>
@@ -46,7 +46,7 @@
 <div id="ios-install-hint" class="toast" role="note" hidden>To install, tap Share, then Add to Home Screen. <button type="button" id="ios-install-close" class="btn btn-small">Close</button></div>
 <footer class="site-footer"><nav class="footer-nav" aria-label="Footer"><a href="/">Estimate</a><a href="/how-it-works/">How it works</a>
   <a href="/resources/">Resources</a><a href="/guide/">Guide</a><a href="/console/">Agents</a><a href="/account/login/">Sign in</a>
-  <a href="/account/signup/">Create account</a><a href="https://github.com/Fcardenasfor/SunshineQuote" rel="noopener">GitHub</a></nav>
+  <a href="/account/signup/">Create account</a><a href="https://github.com/Fcardenasfor/SunshineQuotes" rel="noopener">GitHub</a></nav>
  <p class="attribution">Address data © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a>, via Nominatim.</p></footer>
 
 </body>
